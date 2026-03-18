@@ -5,56 +5,1251 @@
   <title>SilverRing AI</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
+    :root {
+      --bg: #020617;
+      --bg-elevated: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-strong: #0ea5e9;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.35);
+      --radius-lg: 18px;
+      --radius-full: 999px;
+      --nav-height: 64px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: white;
-      text-align: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 42%, #020617 100%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
     }
-    section {
-      padding: 60px 20px;
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: row;
     }
-    h1 { font-size: 42px; }
-    h2 { color: #38bdf8; }
-    .btn {
-      display: inline-block;
-      padding: 12px 20px;
-      background: #38bdf8;
-      color: black;
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      width: 260px;
+      padding: 18px 16px 18px 18px;
+      backdrop-filter: blur(20px);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.28), transparent 55%),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.98));
+      border-right: 1px solid rgba(30, 64, 175, 0.8);
+      box-shadow: 16px 0 45px rgba(15, 23, 42, 0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .nav-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
-      border-radius: 8px;
-      margin-top: 20px;
+      color: inherit;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 20% 0, #38bdf8, #0ea5e9 40%, #22c55e 90%);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.85), 0 10px 35px rgba(59, 130, 246, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #020617;
+    }
+
+    .brand-text-main {
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-text-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      padding: 8px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.85);
+      width: 100%;
+    }
+
+    .nav-link {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .nav-link-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.75);
+    }
+
+    .nav-link-active {
+      color: #e5e7eb;
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.32), rgba(37, 99, 235, 0.45));
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .nav-link-active .nav-link-dot {
+      background: #38bdf8;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      color: #e0f2fe;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.35), rgba(8, 47, 73, 0.85));
+      box-shadow: 0 10px 30px rgba(8, 47, 73, 0.9);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+      width: 100%;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      border-color: #38bdf8;
+      box-shadow: 0 16px 40px rgba(8, 47, 73, 1);
+    }
+
+    .nav-cta-icon {
+      font-size: 14px;
+    }
+
+    .main-shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .layout {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 18px 64px 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-card {
+      border-radius: 26px;
+      padding: 26px 24px 26px 24px;
+      background:
+        radial-gradient(circle at -8% -8%, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(circle at 110% 10%, rgba(99, 102, 241, 0.2), transparent 50%),
+        linear-gradient(to bottom right, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 4px 4px 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      max-width: max-content;
+    }
+
+    .hero-pill-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px 4px 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.3), rgba(15, 23, 42, 0.95));
+    }
+
+    .hero-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.3);
+    }
+
+    .hero-pill-label {
+      font-size: 11px;
+      color: #f9fafb;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero-pill-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 2px 10px 2px 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 4vw, 40px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 2px 0 4px 0;
+      color: #f9fafb;
+    }
+
+    .hero-highlight {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 420px;
+    }
+
+    .hero-subtitle-strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .hero-chip {
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.26), rgba(15, 23, 42, 0.98));
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .hero-chip-soft {
+      background: radial-gradient(circle at 0 0, rgba(30, 64, 175, 0.6), rgba(15, 23, 42, 0.98));
+      border-color: rgba(129, 140, 248, 0.9);
+    }
+
+    .hero-chip-muted {
+      background: rgba(15, 23, 42, 0.95);
+      border-color: rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
+    }
+
+    .hero-chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.85);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.4), rgba(8, 47, 73, 0.95));
+      color: #0b1120;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 16px 40px rgba(8, 47, 73, 0.95);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, border-color 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary span {
+      color: #e0f2fe;
+    }
+
+    .btn-primary-icon {
+      font-size: 15px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      border-color: #38bdf8;
+      box-shadow: 0 20px 55px rgba(8, 47, 73, 1);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.12s ease, color 0.1s ease, border-color 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      background: rgba(15, 23, 42, 1);
+      border-color: rgba(148, 163, 184, 0.9);
+      color: #e5e7eb;
+    }
+
+    .hero-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.45);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-metric {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .hero-metric-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .hero-metric-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-footer-divider {
+      width: 1px;
+      height: 26px;
+      background: linear-gradient(to bottom, transparent, rgba(148, 163, 184, 0.65), transparent);
+    }
+
+    .hero-footer-note {
+      max-width: 220px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .panel {
+      border-radius: 20px;
+      padding: 16px 16px 16px 16px;
+      background:
+        radial-gradient(circle at 120% -40%, rgba(56, 189, 248, 0.3), transparent 55%),
+        linear-gradient(to bottom right, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.99));
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .panel-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: #e5e7eb;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 11px;
+    }
+
+    .tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.8);
+    }
+
+    .tag-strong {
+      border-color: rgba(56, 189, 248, 0.9);
+      color: #e5e7eb;
+    }
+
+    .stack-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 12px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .stack-item-label {
+      color: var(--text-muted);
+    }
+
+    .stack-item-value {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .panel-footer {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.65);
+      color: var(--text-muted);
+    }
+
+    .pill-strong {
+      border-style: solid;
+      border-color: rgba(56, 189, 248, 0.85);
+      color: #e5e7eb;
+      background: rgba(8, 47, 73, 0.9);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.28);
+    }
+
+    .content-area {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px 40px 18px;
+    }
+
+    .section-nav {
+      margin: 10px 0 14px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-start;
+    }
+
+    .section-nav-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.12s ease, color 0.1s ease, border-color 0.12s ease, transform 0.12s ease;
+    }
+
+    .section-nav-btn span {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.7);
+    }
+
+    .section-nav-btn-active {
+      border-color: rgba(56, 189, 248, 0.9);
+      color: #e5e7eb;
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.38), rgba(15, 23, 42, 0.98));
+      transform: translateY(-1px);
+    }
+
+    .section-nav-btn-active span {
+      background: #38bdf8;
+    }
+
+    .spa-sections {
+      border-radius: 22px;
+      padding: 18px 18px 18px 18px;
+      background:
+        radial-gradient(circle at -10% 0, rgba(56, 189, 248, 0.25), transparent 60%),
+        linear-gradient(to bottom right, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .spa-section {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spa-section-active {
+      display: flex;
+    }
+
+    .spa-section h2 {
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 4px 0;
+    }
+
+    .spa-section p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .spa-section strong {
+      color: #e5e7eb;
+    }
+
+    .list {
+      margin: 10px 0 0 0;
+      padding-left: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .list li {
+      margin-bottom: 4px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .card-sm {
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-sm-title {
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .card-sm-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .card-sm-tags {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 10px;
+    }
+
+    .card-sm-tag {
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
+    }
+
+    .contact-line {
+      font-size: 13px;
+      margin-top: 4px;
+      color: var(--text-muted);
+    }
+
+    .contact-accent {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 18px 22px 18px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .footer span {
+      opacity: 0.95;
+    }
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .app-shell {
+        flex-direction: column;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        padding: 10px 16px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 12px 35px rgba(15, 23, 42, 0.9);
+        border-right: none;
+        border-bottom: 1px solid rgba(30, 64, 175, 0.8);
+      }
+
+      .nav-inner {
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .nav-links {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
+        width: auto;
+      }
+
+      .nav-link {
+        border-radius: 999px;
+      }
+
+      .nav-cta {
+        width: auto;
+        padding-inline: 12px;
+      }
+
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 18px;
+      }
+
+      .panel-grid {
+        grid-template-rows: auto auto;
+      }
+
+      .spa-sections {
+        grid-template-columns: minmax(0, 1.1fr);
+      }
+
+      .spa-section h2 {
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .brand-text-sub {
+        display: none;
+      }
+
+      .layout {
+        padding-inline: 14px;
+      }
+
+      .hero-card {
+        padding: 20px 18px 18px 18px;
+      }
+
+      .hero-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-footer-divider {
+        display: none;
+      }
+
+      .content-area {
+        padding-inline: 14px;
+      }
+
+      .spa-sections {
+        padding: 14px 12px 14px 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .btn-primary,
+      .btn-ghost,
+      .nav-cta {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .section-nav {
+        gap: 8px;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="app-shell" id="app">
+    <aside class="nav">
+      <div class="nav-inner">
+        <a href="#hero" class="brand" data-route="hero">
+          <div class="brand-icon">SR</div>
+          <div>
+            <div class="brand-text-main">SilverRing AI</div>
+            <div class="brand-text-sub">Applied Intelligence Studio</div>
+          </div>
+        </a>
+        <nav class="nav-links" aria-label="Main sections">
+          <button class="nav-link nav-link-active" data-route="about" type="button">
+            <span class="nav-link-dot"></span>
+            About
+          </button>
+          <button class="nav-link" data-route="services" type="button">
+            <span class="nav-link-dot"></span>
+            Services
+          </button>
+          <button class="nav-link" data-route="projects" type="button">
+            <span class="nav-link-dot"></span>
+            Projects
+          </button>
+          <button class="nav-link" data-route="contact" type="button">
+            <span class="nav-link-dot"></span>
+            Contact
+          </button>
+        </nav>
+      </div>
+      <a class="nav-cta" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener noreferrer">
+        <span class="nav-cta-icon">●</span>
+        <span>WhatsApp Intro Call</span>
+      </a>
+    </aside>
 
-<section>
-  <h1>SilverRing AI</h1>
-  <p>Building Intelligent Solutions for the Future</p>
-  <a class="btn" href="https://wa.me/91XXXXXXXXXX">Contact Us</a>
-</section>
+    <div class="main-shell">
+      <main>
+      <div class="layout">
+        <section class="hero-card" id="hero">
+          <div class="hero-pill">
+            <div class="hero-pill-left">
+              <span class="hero-pill-dot"></span>
+              <span class="hero-pill-label">AI studio on-call</span>
+            </div>
+            <div class="hero-pill-tag">Chat • Automate • Build</div>
+          </div>
+          <h1 class="hero-title">
+            We turn <span class="hero-highlight">AI models</span> into
+            reliable products for your team.
+          </h1>
+          <p class="hero-subtitle">
+            <span class="hero-subtitle-strong">SilverRing AI</span> designs, prototypes, and ships
+            production-ready assistants, automations, and internal tools – so you can move from
+            idea to impact in weeks, not quarters.
+          </p>
+          <div class="hero-grid">
+            <div class="hero-chip hero-chip-soft">
+              <span class="hero-chip-dot"></span>
+              AI copilots & workflows
+            </div>
+            <div class="hero-chip">
+              Full-stack web & AI
+            </div>
+            <div class="hero-chip hero-chip-muted">
+              Strategy, UX, delivery
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener noreferrer">
+              <span>Book a 20‑min call</span>
+              <span class="btn-primary-icon">↗</span>
+            </a>
+            <button class="btn-ghost" type="button" data-route="projects">
+              <span>View recent projects</span>
+            </button>
+          </div>
+          <div class="hero-footer">
+            <div class="hero-metric">
+              <span class="hero-metric-value">10x</span>
+              <span class="hero-metric-label">Faster prototyping</span>
+            </div>
+            <div class="hero-footer-divider"></div>
+            <div class="hero-metric">
+              <span class="hero-metric-value">24/7</span>
+              <span class="hero-metric-label">AI reception & support</span>
+            </div>
+            <div class="hero-footer-divider"></div>
+            <p class="hero-footer-note">
+              From WhatsApp agents to web dashboards, we help you plug AI into existing workflows
+              without disrupting your team.
+            </p>
+          </div>
+        </section>
 
-<section>
-  <h2>About</h2>
-  <p>We build AI-powered applications using cutting-edge models to solve real-world problems.</p>
-</section>
+        <aside class="panel-grid" aria-label="Highlights">
+          <section class="panel" aria-label="What we build">
+            <div class="panel-header">
+              <div class="panel-title">What we build</div>
+              <div class="panel-badge">Idea → Launch</div>
+            </div>
+            <div class="tag-list">
+              <span class="tag tag-strong">
+                <span class="tag-dot"></span>
+                AI reception & support
+              </span>
+              <span class="tag">
+                <span class="tag-dot"></span>
+                Workflow automation
+              </span>
+              <span class="tag">
+                <span class="tag-dot"></span>
+                Internal copilots
+              </span>
+              <span class="tag">
+                <span class="tag-dot"></span>
+                Data‑aware chatbots
+              </span>
+              <span class="tag">
+                <span class="tag-dot"></span>
+                Customer‑facing tools
+              </span>
+            </div>
+            <ul class="stack-list">
+              <li>
+                <span class="stack-item-label">Assistants:</span>
+                <span class="stack-item-value">Web, WhatsApp, chat, voice</span>
+              </li>
+              <li>
+                <span class="stack-item-label">Automation:</span>
+                <span class="stack-item-value">Bookings, follow‑ups, triage</span>
+              </li>
+              <li>
+                <span class="stack-item-label">Dashboards:</span>
+                <span class="stack-item-value">Admin tools & live insights</span>
+              </li>
+            </ul>
+            <p class="panel-footer">
+              We handle UX, prompts, integrations, and production hardening so your team can focus
+              on the business problem, not the plumbing.
+            </p>
+          </section>
+          <section class="panel" aria-label="Tech stack">
+            <div class="panel-header">
+              <div class="panel-title">How we ship</div>
+              <div class="status-dot" aria-hidden="true"></div>
+            </div>
+            <ul class="stack-list">
+              <li>
+                <span class="stack-item-label">AI & LLMs:</span>
+                <span class="stack-item-value">OpenAI, Claude, tools & RAG</span>
+              </li>
+              <li>
+                <span class="stack-item-label">Web:</span>
+                <span class="stack-item-value">TypeScript, React, modern SPA</span>
+              </li>
+              <li>
+                <span class="stack-item-label">Integrations:</span>
+                <span class="stack-item-value">WhatsApp, email, CRMs, APIs</span>
+              </li>
+            </ul>
+            <div class="pill-row">
+              <span class="pill pill-strong">Fast prototypes</span>
+              <span class="pill">Clear roadmaps</span>
+              <span class="pill">Transparent pricing</span>
+            </div>
+          </section>
+        </aside>
+      </div>
 
-<section>
-  <h2>Services</h2>
-  <p>AI Chatbots • Automation • AI Tools • Web Apps</p>
-</section>
+      <section class="content-area" aria-label="Details">
+        <div class="section-nav" role="tablist" aria-label="Single-page sections">
+          <button class="section-nav-btn section-nav-btn-active" type="button" data-route="about" role="tab">
+            <span></span>
+            About
+          </button>
+          <button class="section-nav-btn" type="button" data-route="services" role="tab">
+            <span></span>
+            Services
+          </button>
+          <button class="section-nav-btn" type="button" data-route="projects" role="tab">
+            <span></span>
+            Projects
+          </button>
+          <button class="section-nav-btn" type="button" data-route="contact" role="tab">
+            <span></span>
+            Contact
+          </button>
+        </div>
 
-<section>
-  <h2>Projects</h2>
-  <p>AI Receptionist • WhatsApp Bot • Appointment System</p>
-</section>
+        <div class="spa-sections">
+          <section class="spa-section spa-section-active" id="about" data-route-target="about" role="tabpanel">
+            <h2>About SilverRing AI</h2>
+            <p>
+              SilverRing AI partners with founders and teams to design and ship AI‑powered products that
+              feel intentional, trustworthy, and on‑brand.
+            </p>
+            <p>
+              We blend <strong>product thinking, UX, and engineering</strong> so every assistant or automation
+              we ship solves a real workflow, not just a demo.
+            </p>
+            <ul class="list">
+              <li>Translate messy workflows into clear AI opportunities.</li>
+              <li>Prototype quickly, then harden into reliable products.</li>
+              <li>Connect to your tools: CRMs, calendars, forms, and more.</li>
+            </ul>
+          </section>
 
-<section>
-  <h2>Contact</h2>
-  <p>Email: yourmail@gmail.com</p>
-</section>
+          <section class="spa-section" id="services" data-route-target="services" role="tabpanel">
+            <h2>Services</h2>
+            <p>
+              We help you plug AI into the channels your customers and team already use.
+            </p>
+            <ul class="list">
+              <li>
+                <strong>AI reception & support</strong> – WhatsApp and web agents that answer FAQs, route
+                conversations, and collect structured data 24/7.
+              </li>
+              <li>
+                <strong>Workflow automation</strong> – follow‑ups, reminders, lead qualification, and more, powered
+                by your data and tools.
+              </li>
+              <li>
+                <strong>Internal copilots</strong> – assistants for your team that summarize, draft, and
+                search across internal knowledge.
+              </li>
+              <li>
+                <strong>Custom AI web apps</strong> – branded experiences built as modern single‑page apps.
+              </li>
+            </ul>
+          </section>
 
+          <section class="spa-section" id="projects" data-route-target="projects" role="tabpanel">
+            <h2>Recent Projects</h2>
+            <p>
+              A snapshot of the kinds of solutions we deliver.
+            </p>
+            <div class="card-grid">
+              <article class="card-sm">
+                <div class="card-sm-title">AI Receptionist</div>
+                <div class="card-sm-meta">
+                  24/7 WhatsApp assistant that greets visitors, captures intent, and books appointments.
+                </div>
+                <div class="card-sm-tags">
+                  <span class="card-sm-tag">WhatsApp</span>
+                  <span class="card-sm-tag">Booking automation</span>
+                  <span class="card-sm-tag">Multilingual</span>
+                </div>
+              </article>
+              <article class="card-sm">
+                <div class="card-sm-title">WhatsApp Bot</div>
+                <div class="card-sm-meta">
+                  Lead‑qualifying bot that collects structured answers and pushes them into the CRM in real time.
+                </div>
+                <div class="card-sm-tags">
+                  <span class="card-sm-tag">Lead capture</span>
+                  <span class="card-sm-tag">CRM integration</span>
+                </div>
+              </article>
+              <article class="card-sm">
+                <div class="card-sm-title">Appointment System</div>
+                <div class="card-sm-meta">
+                  AI assistant that checks availability, proposes time slots, and confirms bookings via chat.
+                </div>
+                <div class="card-sm-tags">
+                  <span class="card-sm-tag">Scheduling</span>
+                  <span class="card-sm-tag">Calendar APIs</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="spa-section" id="contact" data-route-target="contact" role="tabpanel">
+            <h2>Contact</h2>
+            <p>
+              Share a bit about your product, team, and current workflows – we’ll respond with ideas and
+              a simple path to a first prototype.
+            </p>
+            <p class="contact-line">
+              <span class="contact-accent">WhatsApp:</span>
+              <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener noreferrer">Chat with us</a>
+            </p>
+            <p class="contact-line">
+              <span class="contact-accent">Email:</span>
+              <a href="mailto:yourmail@gmail.com">yourmail@gmail.com</a>
+            </p>
+          </section>
+        </div>
+      </section>
+      </main>
+
+      <footer class="footer">
+        <span>© <span id="year"></span> SilverRing AI. All rights reserved.</span>
+        <span>Built as a responsive single‑page experience.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const routes = ["about", "services", "projects", "contact"];
+
+      function setYear() {
+        const yearEl = document.getElementById("year");
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+      }
+
+      function getInitialRoute() {
+        const hash = window.location.hash.replace("#", "");
+        if (routes.includes(hash)) {
+          return hash;
+        }
+        return "about";
+      }
+
+      function updateRoute(nextRoute, options) {
+        const route = routes.includes(nextRoute) ? nextRoute : "about";
+
+        const navButtons = document.querySelectorAll("[data-route]");
+        navButtons.forEach(function (btn) {
+          const target = btn.getAttribute("data-route");
+          if (!target) return;
+          if (target === route) {
+            btn.classList.add("nav-link-active");
+          } else {
+            btn.classList.remove("nav-link-active");
+          }
+        });
+
+        const sectionTabs = document.querySelectorAll(".section-nav-btn");
+        sectionTabs.forEach(function (btn) {
+          const target = btn.getAttribute("data-route");
+          if (!target) return;
+          if (target === route) {
+            btn.classList.add("section-nav-btn-active");
+            btn.setAttribute("aria-selected", "true");
+          } else {
+            btn.classList.remove("section-nav-btn-active");
+            btn.setAttribute("aria-selected", "false");
+          }
+        });
+
+        const sections = document.querySelectorAll("[data-route-target]");
+        sections.forEach(function (section) {
+          const target = section.getAttribute("data-route-target");
+          if (!target) return;
+          if (target === route) {
+            section.classList.add("spa-section-active");
+          } else {
+            section.classList.remove("spa-section-active");
+          }
+        });
+
+        if (!options || !options.skipHash) {
+          if (window.location.hash.replace("#", "") !== route) {
+            window.history.replaceState({}, "", "#" + route);
+          }
+        }
+      }
+
+      function bindNavigation() {
+        document.addEventListener("click", function (event) {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const routeTarget = target.closest("[data-route]");
+          if (!routeTarget) return;
+
+          const route = routeTarget.getAttribute("data-route");
+          if (!route) return;
+
+          if (routes.includes(route)) {
+            event.preventDefault();
+            updateRoute(route);
+            const contentTop = document.querySelector(".content-area");
+            if (contentTop) {
+              contentTop.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        });
+
+        window.addEventListener("hashchange", function () {
+          const hashRoute = window.location.hash.replace("#", "");
+          updateRoute(hashRoute, { skipHash: true });
+        });
+      }
+
+      function init() {
+        setYear();
+        bindNavigation();
+        const initialRoute = getInitialRoute();
+        updateRoute(initialRoute, { skipHash: true });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
 </body>
 </html>
